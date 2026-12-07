@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4 Editography | Design, Video & Creative Digital Services</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="description" content="Creative digital studio for poster and graphic design, video editing, social media design, brand identity and marketing creatives.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const palette = {
+      burgundy: { 50:'#fbf3f5', 100:'#f6e3e8', 200:'#ecc5cf', 300:'#dc98a9', 400:'#c4627b', 500:'#a63d5a', 600:'#8a2846', 700:'#6f1d38', 800:'#561630', 900:'#3d0f23', 950:'#240713' },
+      gold: { 200:'#f4e3b5', 300:'#e9cd85', 400:'#d9b35a', 500:'#c29a3d' },
+      cream: '#fbf7f2'
+    };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: palette,
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', 'serif'],
+            body: ['Jost', 'sans-serif']
+          },
+          boxShadow: { royal: '0 20px 45px -20px rgba(86, 22, 48, 0.45)' }
+        }
+      }
+    };
+
+    function imgFallback(img) {
+      img.onerror = null;
+      const lines = [''];
+      (img.alt || 'Creative Studio').split(' ').forEach(word => {
+        const last = lines[lines.length - 1];
+        if (last && (last + ' ' + word).length > 18) lines.push(word);
+        else lines[lines.length - 1] = last ? last + ' ' + word : word;
+      });
+      const escapeXml = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const firstY = 320 - (lines.length - 1) * 33;
+      const title = lines.map((line, i) => `<text x="400" y="${firstY + i * 66}" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#fbf7f2">${escapeXml(line)}</text>`).join('');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#240713"/><stop offset="1" stop-color="#8a2846"/></linearGradient></defs>
+        <rect width="800" height="600" fill="url(#bg)"/>
+        <circle cx="710" cy="110" r="170" fill="#d9b35a" opacity="0.18"/>
+        <circle cx="80" cy="520" r="200" fill="#c4627b" opacity="0.18"/>
+        <rect x="60" y="95" width="680" height="410" fill="none" stroke="#d9b35a" stroke-width="3"/>
+        <text x="400" y="150" text-anchor="middle" font-family="sans-serif" font-size="22" letter-spacing="6" fill="#e9cd85">A4 EDITOGRAPHY</text>
+        ${title}
+        <path d="M340 440h120" stroke="#d9b35a" stroke-width="4"/>
+        <text x="400" y="478" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#f4e3b5">Design · Video · Branding</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp .45s ease both; }
+    @keyframes fadeUp { from { opacity: 0; } to { opacity: 1; } }
+    .field { width: 100%; border: 1px solid #ecc5cf; border-radius: .75rem; background: #fff; padding: .75rem 1rem; color: #240713; outline: none; }
+    .field:focus { border-color: #8a2846; box-shadow: 0 0 0 3px rgba(138, 40, 70, .18); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #d9b35a; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+    /* Rich burgundy and gold finish */
+    body { background-image: radial-gradient(rgba(194,154,61,.16) 1px, transparent 1px); background-size: 26px 26px; }
+    header { border-bottom: 2px solid #c29a3d !important; box-shadow: 0 8px 30px rgba(36,7,19,.35); }
+    header .w-9 { width: 2.75rem; height: 2.75rem; border-radius: 9999px; box-shadow: 0 0 0 2px #240713, 0 0 0 3px #d9b35a; }
+    a.bg-gold-400, #bookingForm button[type="submit"] { background-image: linear-gradient(110deg, #c29a3d, #f4e3b5 45%, #c29a3d); color: #240713; box-shadow: 0 10px 25px -10px rgba(194,154,61,.8); }
+    a.bg-gold-400:hover, #bookingForm button[type="submit"]:hover { filter: brightness(1.08); }
+    #view-home h1 span { background: linear-gradient(100deg, #c29a3d, #fff1c4 50%, #c29a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #view-home > div:first-child { background-image: radial-gradient(circle at 80% 20%, #6f1d38, #240713 55%, #12030a); border-bottom: 4px double #d9b35a; }
+    #view-home img, #view-about img { outline: 1px solid #d9b35a; outline-offset: 8px; }
+    #featureGrid button, #catalogGrid article, #bookingForm { border: 1px solid #d9b35a; box-shadow: 0 18px 40px -26px rgba(61,15,35,.6); }
+    #featureGrid button, #catalogGrid article { transition: transform .3s, box-shadow .3s; }
+    #featureGrid button:hover, #catalogGrid article:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -22px rgba(111,29,56,.65); }
+    #view-about .counter { text-shadow: 0 2px 18px rgba(217,179,90,.45); }
+    #view-about .grid > div.bg-burgundy-800 { border: 1px solid #d9b35a; background-image: linear-gradient(150deg, #6f1d38, #240713); }
+    footer { border-top: 4px double #d9b35a; }
+    @media (prefers-reduced-motion: reduce) { #featureGrid button, #catalogGrid article { transition: none; } }
+    /* Cinematic scroll effects */
+    main, footer { overflow-x: clip; }
+    html { scroll-behavior: smooth; }
+    .cine-wait { opacity: 0; }
+    .cine-in { animation: cineIn 1.1s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: var(--cine-delay, 0s); }
+    @keyframes cineIn { from { opacity: 0; transform: translateX(120px) scale(.96); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    #view-home > div:first-child img { animation: logoReveal 1.8s cubic-bezier(.16, 1, .3, 1) backwards; translate: 0 var(--parallax, 0px); }
+    @keyframes logoReveal { from { opacity: 0; transform: scale(1.25) rotate(-6deg); filter: blur(16px) brightness(2); } to { opacity: 1; transform: none; filter: none; } }
+    #scrollBar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 60; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #c29a3d, #fff1c4, #c29a3d); box-shadow: 0 0 12px #d9b35a; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cine-wait { opacity: 1; } .cine-in, #view-home > div:first-child img { animation: none; translate: none; } }
+  </style>
+</head>
+
+<body class="bg-cream font-body text-burgundy-950 antialiased">
+  <div id="scrollBar" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-50 bg-burgundy-950/95 backdrop-blur border-b border-gold-500/30">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="assets/logo-mark.jpg" onerror="imgFallback(this)" alt="A4 Editography logo" class="h-12 w-12 shrink-0 rounded-full object-cover border border-gold-400">
+        <span class="font-heading text-white text-base sm:text-xl">A4 Editography</span>
+      </a>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="#home" data-nav="home" class="nav-link px-4 py-2 rounded-full text-sm font-medium">Home</a>
+        <a href="#services" data-nav="services" class="nav-link px-4 py-2 rounded-full text-sm font-medium">Services</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium">Book Now</a>
+        <a href="#about" data-nav="about" class="nav-link px-4 py-2 rounded-full text-sm font-medium">About</a>
+      </div>
+      <button id="menuBtn" type="button" class="md:hidden text-gold-300 p-2" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 space-y-1">
+      <a href="#home" data-nav="home" class="nav-link block px-4 py-3 rounded-xl font-medium">Home</a>
+      <a href="#services" data-nav="services" class="nav-link block px-4 py-3 rounded-xl font-medium">Services</a>
+      <a href="#contact" data-nav="contact" class="nav-link block px-4 py-3 rounded-xl font-medium">Book Now</a>
+      <a href="#about" data-nav="about" class="nav-link block px-4 py-3 rounded-xl font-medium">About</a>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+
+    <section id="view-home" class="view active">
+      <div class="relative overflow-hidden bg-gradient-to-br from-burgundy-950 via-burgundy-800 to-burgundy-600 text-white">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-400/20 blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="inline-block border border-gold-400/50 text-gold-300 rounded-full px-4 py-1.5 text-sm font-medium mb-6">Capture · Edit · Inspire</p>
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">Designs that command attention. <span class="text-gold-300">Edits that hold it.</span></h1>
+            <p class="mt-6 text-lg text-burgundy-100 max-w-xl">Posters, video edits, social media creatives, brand identities and marketing campaigns, crafted around your goals and delivered with care.</p>
+            <div class="mt-9 flex flex-col sm:flex-row gap-4">
+              <a href="#contact" class="text-center bg-gold-400 hover:bg-gold-300 text-burgundy-950 font-bold px-8 py-4 rounded-full transition">Start Your Project</a>
+              <a href="#services" class="text-center border border-white/40 hover:bg-white/10 font-bold px-8 py-4 rounded-full transition">Explore Services</a>
+            </div>
+          </div>
+          <div class="relative">
+            <img src="assets/logo-full.jpg" onerror="imgFallback(this)" alt="A4 Editography: Capture, Edit, Inspire" class="w-full max-w-md mx-auto aspect-square rounded-full object-cover shadow-2xl border-2 border-gold-400">
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-burgundy-800">What we create</h2>
+          <p class="mt-3 text-burgundy-900/70">Choose a speciality to see the services inside it.</p>
+        </div>
+        <div id="featureGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5"></div>
+      </div>
+
+      <div class="bg-white border-y border-burgundy-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 class="font-heading text-3xl font-bold text-center text-burgundy-800 mb-10">How it works</h2>
+          <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div><span class="mx-auto w-12 h-12 rounded-full bg-burgundy-700 text-gold-300 font-heading text-xl flex items-center justify-center">1</span><h3 class="font-bold mt-4 text-lg">Share your brief</h3><p class="mt-2 text-burgundy-900/70">Tell us what you need through the booking form.</p></div>
+            <div><span class="mx-auto w-12 h-12 rounded-full bg-burgundy-700 text-gold-300 font-heading text-xl flex items-center justify-center">2</span><h3 class="font-bold mt-4 text-lg">Confirm the plan</h3><p class="mt-2 text-burgundy-900/70">We agree on scope, price and timeline over WhatsApp.</p></div>
+            <div><span class="mx-auto w-12 h-12 rounded-full bg-burgundy-700 text-gold-300 font-heading text-xl flex items-center justify-center">3</span><h3 class="font-bold mt-4 text-lg">Review and receive</h3><p class="mt-2 text-burgundy-900/70">You share feedback and receive your finished files.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-services" class="view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 class="font-heading text-4xl font-bold text-burgundy-800">Our Services</h1>
+          <p class="mt-3 text-burgundy-900/70">Special offer: order 3 of any service and save. Filter by category and enquire in one tap.</p>
+        </div>
+        <div id="filterTabs" class="mt-8 flex flex-wrap justify-center gap-3" aria-label="Service categories"></div>
+        <p id="resultCount" class="mt-6 text-center text-sm text-burgundy-900/60" aria-live="polite"></p>
+        <div id="catalogGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <h2 class="mt-16 text-center font-heading text-3xl font-bold text-burgundy-800">Sample Posters &amp; Videos</h2>
+        <p class="mt-3 text-center text-burgundy-900/70">Concept samples with made-up brands, showing the kind of styles you can ask for.</p>
+        <div id="sampleGrid" class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="view-contact" class="view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid lg:grid-cols-5 gap-8">
+        <aside class="lg:col-span-2 bg-gradient-to-br from-burgundy-900 to-burgundy-700 text-white rounded-3xl p-8 shadow-royal self-start">
+          <h1 class="font-heading text-3xl font-bold">Book your project</h1>
+          <p class="mt-4 text-burgundy-100">Fill in the details and WhatsApp will open with your request ready to send.</p>
+          <div class="mt-8 space-y-4">
+            <a href="https://wa.me/916382873140" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-gold-400/40 p-4 hover:bg-white/10">
+              <span class="block text-sm text-gold-300">WhatsApp Line 1</span>
+              <span class="text-lg font-bold">+91 63828 73140</span>
+            </a>
+            <a href="https://wa.me/917539994263" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-gold-400/40 p-4 hover:bg-white/10">
+              <span class="block text-sm text-gold-300">WhatsApp Line 2</span>
+              <span class="text-lg font-bold">+91 75399 94263</span>
+            </a>
+          </div>
+          <p class="mt-8 text-sm text-burgundy-200">Your request is sent only after you press send inside WhatsApp.</p>
+        </aside>
+
+        <form id="bookingForm" class="lg:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-royal border border-burgundy-100 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="block"><span class="block mb-1.5 font-medium">Full name *</span><input id="name" type="text" class="field" required autocomplete="name"></label>
+            <label class="block"><span class="block mb-1.5 font-medium">Phone number *</span><input id="phone" type="tel" class="field" required autocomplete="tel" pattern="[0-9+ \-]{10,16}" title="Enter 10 to 16 characters using digits, spaces, + or -"></label>
+          </div>
+          <label class="block"><span class="block mb-1.5 font-medium">Email (optional)</span><input id="email" type="email" class="field" autocomplete="email"></label>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="block"><span class="block mb-1.5 font-medium">Category *</span><select id="category" class="field" required></select></label>
+            <label class="block"><span class="block mb-1.5 font-medium">Service *</span><select id="service" class="field" required disabled></select></label>
+          </div>
+          <div id="dynamicFields" class="grid sm:grid-cols-2 gap-5"></div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <label class="block"><span class="block mb-1.5 font-medium">Budget range</span>
+              <select id="budget" class="field">
+                <option value="Not decided">Not decided</option>
+                <option>Under ₹100</option>
+                <option>₹100 to ₹300</option>
+                <option>₹300 to ₹1,000</option>
+                <option>Above ₹1,000</option>
+              </select>
+            </label>
+            <label class="block"><span class="block mb-1.5 font-medium">Needed by</span><input id="deadline" type="date" class="field"></label>
+          </div>
+          <label class="block"><span class="block mb-1.5 font-medium">Project details *</span><textarea id="details" rows="4" maxlength="1000" class="field" required></textarea></label>
+          <fieldset>
+            <legend class="mb-2 font-medium">Send to</legend>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label class="flex-1 flex items-center gap-3 border border-burgundy-200 rounded-xl px-4 py-3 cursor-pointer"><input type="radio" name="line" value="916382873140" class="accent-burgundy-700" checked>+91 63828 73140</label>
+              <label class="flex-1 flex items-center gap-3 border border-burgundy-200 rounded-xl px-4 py-3 cursor-pointer"><input type="radio" name="line" value="917539994263" class="accent-burgundy-700">+91 75399 94263</label>
+            </div>
+          </fieldset>
+          <button type="submit" class="w-full bg-burgundy-700 hover:bg-burgundy-800 text-white font-bold py-4 rounded-full transition">Send via WhatsApp</button>
+          <p id="formStatus" class="hidden text-center text-sm text-burgundy-700" role="status">Opening WhatsApp. <a id="waLink" href="#contact" target="_blank" rel="noopener noreferrer" class="underline font-bold">Tap here if it did not open.</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-about" class="view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80" onerror="imgFallback(this)" alt="Creative team discussing a project" class="w-full h-80 lg:h-[420px] object-cover rounded-3xl shadow-royal">
+          <div>
+            <h1 class="font-heading text-4xl font-bold text-burgundy-800">Where ideas get a royal finish</h1>
+            <p class="mt-5 text-lg text-burgundy-900/80">A4 Editography is a creative digital studio for businesses, creators and event organisers who want their work to look polished and consistent.</p>
+            <p class="mt-4 text-burgundy-900/80">We bring graphic design, video editing, social media, branding and marketing together, so your message looks like one brand everywhere it appears.</p>
+            <ul class="mt-6 space-y-3 font-medium">
+              <li class="flex gap-3"><span class="text-gold-500">◆</span>Clear scope agreed before work begins</li>
+              <li class="flex gap-3"><span class="text-gold-500">◆</span>Files prepared for print, web and social platforms</li>
+              <li class="flex gap-3"><span class="text-gold-500">◆</span>Direct communication over WhatsApp</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-5 text-center">
+          <div class="bg-burgundy-800 text-white rounded-2xl p-7"><p class="counter font-heading text-5xl text-gold-300" data-stat="services">0</p><p class="mt-2 text-burgundy-100">Services offered</p></div>
+          <div class="bg-burgundy-800 text-white rounded-2xl p-7"><p class="counter font-heading text-5xl text-gold-300" data-stat="categories">0</p><p class="mt-2 text-burgundy-100">Creative specialities</p></div>
+          <div class="bg-burgundy-800 text-white rounded-2xl p-7"><p class="counter font-heading text-5xl text-gold-300" data-stat="lines">0</p><p class="mt-2 text-burgundy-100">WhatsApp lines</p></div>
+          <div class="bg-burgundy-800 text-white rounded-2xl p-7"><p class="counter font-heading text-5xl text-gold-300" data-stat="steps">0</p><p class="mt-2 text-burgundy-100">Simple project steps</p></div>
+        </div>
+        <div class="mt-12 text-center">
+          <a href="#contact" class="inline-block bg-burgundy-700 hover:bg-burgundy-800 text-white font-bold px-9 py-4 rounded-full">Work with us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-burgundy-950 text-burgundy-200">
+    <div class="max-w-7xl mx-auto px-4 py-10 text-center">
+      <img src="assets/logo-full.jpg" onerror="imgFallback(this)" alt="A4 Editography logo" class="mx-auto w-48 h-48 rounded-full object-cover border-2 border-gold-400">
+      <p class="mt-2 text-sm">Graphic Design · Video Editing · Social Media · Branding · Marketing</p>
+      <p class="mt-4 text-sm">+91 63828 73140 · +91 75399 94263</p>
+      <p class="mt-4 text-xs text-burgundy-300">© <span id="year"></span> A4 Editography. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const categories = [
+      { name: 'Poster & Graphic Design', icon: '🎨', summary: 'Posters, flyers, banners and print pieces.' },
+      { name: 'Video Editing', icon: '🎬', summary: 'Reels, promos, events and long-form edits.' },
+      { name: 'Social Media Design', icon: '📱', summary: 'Posts, carousels, stories and thumbnails.' },
+      { name: 'Logo & Brand Identity', icon: '👑', summary: 'Logos, brand kits and business stationery.' },
+      { name: 'Marketing & Advertising', icon: '📣', summary: 'Ad creatives and campaign material.' }
+    ];
+
+    const img = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
+
+    const services = [
+      { id: 1, name: 'Event & Promo Posters', category: 'Poster & Graphic Design', detail: '1 for ₹50 · 3 for ₹100', offer: 'Offer: save ₹50 on 3', image: 'assets/service-01.jpg', description: 'Bold posters for events, offers, festivals and announcements.' },
+      { id: 2, name: 'Flyers, Brochures & Banners', category: 'Poster & Graphic Design', detail: '1 for ₹80 · 3 for ₹200', offer: 'Offer: save ₹40 on 3', image: 'assets/service-02.jpg', description: 'Print-ready layouts that present your information clearly.' },
+      { id: 3, name: 'Reels & Shorts Editing', category: 'Video Editing', detail: '1 for ₹100 · 3 for ₹250', offer: 'Offer: save ₹50 on 3', image: 'assets/service-03.jpg', description: 'Fast-paced vertical edits with captions, transitions and music timing.' },
+      { id: 4, name: 'Event & Promotional Videos', category: 'Video Editing', detail: '1 for ₹100 · 3 for ₹250', offer: 'Offer: save ₹50 on 3', image: 'assets/service-04.jpg', description: 'Highlight films and promos with colour correction and clean audio.' },
+      { id: 5, name: 'YouTube Video Editing', category: 'Video Editing', detail: '1 for ₹100 · 3 for ₹250', offer: 'Offer: save ₹50 on 3', image: 'assets/service-05.jpg', description: 'Long-form editing with intros, graphics and engaging pacing.' },
+      { id: 6, name: 'Social Post & Carousel Pack', category: 'Social Media Design', detail: '1 for ₹50 · 3 for ₹120', offer: 'Offer: save ₹30 on 3', image: 'assets/service-06.jpg', description: 'A consistent set of posts and carousels matched to your brand.' },
+      { id: 7, name: 'Stories, Covers & Thumbnails', category: 'Social Media Design', detail: '1 for ₹40 · 3 for ₹100', offer: 'Offer: save ₹20 on 3', image: 'assets/service-07.jpg', description: 'Eye-catching story frames, channel covers and video thumbnails.' },
+      { id: 8, name: 'Logo Design', category: 'Logo & Brand Identity', detail: '1 for ₹75 · 3 for ₹170', offer: 'Offer: save ₹55 on 3', image: 'assets/service-08.jpg', description: 'A distinctive logo built to work in print and on screens.' },
+      { id: 9, name: 'Complete Brand Identity Kit', category: 'Logo & Brand Identity', detail: '1 for ₹399 · 3 for ₹999', offer: 'Offer: save ₹198 on 3', image: 'assets/service-09.jpg', description: 'Logo, colours, typography and stationery in one unified system.' },
+      { id: 10, name: 'Digital Ad Creatives', category: 'Marketing & Advertising', detail: '1 for ₹80 · 3 for ₹200', offer: 'Offer: save ₹40 on 3', image: 'assets/service-10.jpg', description: 'Static and motion creatives sized for popular ad platforms.' },
+      { id: 11, name: 'Campaign Design Package', category: 'Marketing & Advertising', detail: '1 for ₹499 · 3 for ₹1,299', offer: 'Offer: save ₹198 on 3', image: 'assets/service-11.jpg', description: 'Coordinated visuals and messaging for launches and seasonal offers.' }
+    ];
+
+    const samples = [
+      { category: 'Poster & Graphic Design', title: 'Food festival', poster: 'assets/sample-1-poster.jpg', video: 'assets/sample-1-video.mp4' },
+      { category: 'Video Editing', title: 'Wedding highlights', poster: 'assets/sample-2-poster.jpg', video: 'assets/sample-2-video.mp4' },
+      { category: 'Social Media Design', title: 'Café offer', poster: 'assets/sample-3-poster.jpg', video: 'assets/sample-3-video.mp4' },
+      { category: 'Logo & Brand Identity', title: 'Boutique brand', poster: 'assets/sample-4-poster.jpg', video: 'assets/sample-4-video.mp4' },
+      { category: 'Marketing & Advertising', title: 'Gym campaign', poster: 'assets/sample-5-poster.jpg', video: 'assets/sample-5-video.mp4' }
+    ];
+
+    function renderSamples() {
+      const list = activeFilter === 'All' ? samples : samples.filter(x => x.category === activeFilter);
+      const box = 'w-full rounded-2xl border border-gold-400';
+      $('sampleGrid').innerHTML = list.map(x => `
+        <figure>
+          <img src="${x.poster}" onerror="imgFallback(this)" alt="${x.title} sample poster" class="${box}" style="aspect-ratio:4/5;object-fit:cover">
+          <figcaption class="mt-2 text-sm font-bold text-center">${x.category}: poster</figcaption>
+        </figure>
+        <figure>
+          <video src="${x.video}" poster="${x.poster}" class="${box}" style="aspect-ratio:4/5;object-fit:cover" autoplay muted loop playsinline controls aria-label="${x.title} sample video"></video>
+          <figcaption class="mt-2 text-sm font-bold text-center">${x.category}: video</figcaption>
+        </figure>`).join('');
+    }
+
+    const extraFields = {
+      'Poster & Graphic Design': [
+        { label: 'Size or format', type: 'select', options: ['A4', 'A3', 'Flex banner', 'Digital only', 'Other'] },
+        { label: 'Number of designs', type: 'number' }
+      ],
+      'Video Editing': [
+        { label: 'Final video length', type: 'select', options: ['Under 1 minute', '1 to 5 minutes', '5 to 15 minutes', 'Over 15 minutes'] },
+        { label: 'Aspect ratio', type: 'select', options: ['9:16 vertical', '16:9 landscape', '1:1 square', 'Multiple'] }
+      ],
+      'Social Media Design': [
+        { label: 'Platform', type: 'select', options: ['Instagram', 'Facebook', 'YouTube', 'LinkedIn', 'Multiple'] },
+        { label: 'Number of creatives', type: 'number' }
+      ],
+      'Logo & Brand Identity': [
+        { label: 'Business name', type: 'text' },
+        { label: 'Preferred style', type: 'select', options: ['Minimal', 'Luxury', 'Playful', 'Traditional', 'Open to ideas'] }
+      ],
+      'Marketing & Advertising': [
+        { label: 'Campaign goal', type: 'select', options: ['Brand awareness', 'More enquiries', 'Sales or offers', 'Event promotion'] },
+        { label: 'Target audience', type: 'text' }
+      ]
+    };
+
+    const $ = id => document.getElementById(id);
+    const views = ['home', 'services', 'contact', 'about'];
+    let activeFilter = 'All';
+
+    function showView(name) {
+      const target = views.includes(name) ? name : 'home';
+      views.forEach(v => $('view-' + v).classList.toggle('active', v === target));
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const on = link.dataset.nav === target;
+        link.classList.toggle('bg-gold-400', on);
+        link.classList.toggle('text-burgundy-950', on);
+        link.classList.toggle('text-burgundy-100', !on);
+        if (on) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (target === 'about') animateCounters();
+    }
+
+    function goTo(name) {
+      if (location.hash === '#' + name) showView(name);
+      else location.hash = name;
+    }
+
+    function closeMenu() {
+      $('mobileMenu').classList.add('hidden');
+      $('menuBtn').setAttribute('aria-expanded', 'false');
+    }
+
+    function renderFeatures() {
+      $('featureGrid').innerHTML = categories.map((c, i) => `
+        <button type="button" data-category-index="${i}" class="text-left bg-white border border-burgundy-100 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-royal hover:border-gold-400 transition">
+          <span class="text-3xl" aria-hidden="true">${c.icon}</span>
+          <span class="block font-heading text-xl font-bold text-burgundy-800 mt-4">${c.name}</span>
+          <span class="block text-sm text-burgundy-900/70 mt-2">${c.summary}</span>
+          <span class="block text-sm font-bold text-burgundy-600 mt-4">View services →</span>
+        </button>`).join('');
+    }
+
+    function renderTabs() {
+      $('filterTabs').innerHTML = ['All', ...categories.map(c => c.name)].map(name => {
+        const on = name === activeFilter;
+        return `<button type="button" data-filter="${name}" aria-pressed="${on}" class="px-5 py-2.5 rounded-full text-sm font-bold border transition ${on ? 'bg-burgundy-700 text-white border-burgundy-700' : 'bg-white text-burgundy-800 border-burgundy-200 hover:border-burgundy-600'}">${name}</button>`;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const list = activeFilter === 'All' ? services : services.filter(s => s.category === activeFilter);
+      $('resultCount').textContent = `Showing ${list.length} service${list.length === 1 ? '' : 's'}`;
+      $('catalogGrid').innerHTML = list.map(s => `
+        <article class="flex flex-col bg-white rounded-3xl overflow-hidden border border-burgundy-100 hover:shadow-royal transition">
+          <img src="${s.image}" onerror="imgFallback(this)" alt="${s.name} sample poster" loading="lazy" class="w-full object-cover" style="aspect-ratio:4/5">
+          <div class="p-6 flex flex-col flex-1">
+            <p class="text-xs font-bold uppercase tracking-wide text-burgundy-500">${s.category}</p>
+            <h2 class="font-heading text-xl font-bold mt-2">${s.name}</h2>
+            <p class="mt-2 text-burgundy-900/70 flex-1">${s.description}</p>
+            <div class="mt-5 flex items-center justify-between gap-3">
+              <span class="text-sm font-bold text-burgundy-700">${s.detail}<span class="block w-fit mt-1 rounded-full bg-gold-200 text-burgundy-900 text-xs px-3 py-1">${s.offer}</span></span>
+              <button type="button" data-enquire="${s.id}" class="bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-bold px-5 py-2.5 rounded-full">Enquire</button>
+            </div>
+          </div>
+        </article>`).join('');
+    }
+
+    function setFilter(name) {
+      activeFilter = name;
+      renderTabs();
+      renderCatalog();
+      renderSamples();
+    }
+
+    function populateCategories() {
+      $('category').innerHTML = '<option value="">Select a category</option>' +
+        categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    }
+
+    function populateServices(category) {
+      const list = services.filter(s => s.category === category);
+      $('service').disabled = list.length === 0;
+      $('service').innerHTML = `<option value="">${list.length ? 'Select a service' : 'Choose a category first'}</option>` +
+        list.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    }
+
+    function renderDynamicFields(category) {
+      $('dynamicFields').innerHTML = (extraFields[category] || []).map(f => {
+        const control = f.type === 'select'
+          ? `<select class="field" data-label="${f.label}">${f.options.map(o => `<option>${o}</option>`).join('')}</select>`
+          : `<input type="${f.type}" class="field" data-label="${f.label}" ${f.type === 'number' ? 'min="1" step="1"' : 'maxlength="100"'}>`;
+        return `<label class="block"><span class="block mb-1.5 font-medium">${f.label}</span>${control}</label>`;
+      }).join('');
+    }
+
+    function enquire(id) {
+      const item = services.find(s => s.id === id);
+      $('category').value = item.category;
+      populateServices(item.category);
+      renderDynamicFields(item.category);
+      $('service').value = item.name;
+      $('formStatus').classList.add('hidden');
+      goTo('contact');
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const required = ['name', 'details'];
+      for (const id of required) {
+        const field = $(id);
+        field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+        if (!field.reportValidity()) return;
+      }
+
+      const lines = [
+        '*New Project Enquiry: A4 Editography*',
+        '',
+        `Name: ${$('name').value.trim()}`,
+        `Phone: ${$('phone').value.trim()}`
+      ];
+      if ($('email').value.trim()) lines.push(`Email: ${$('email').value.trim()}`);
+      lines.push(`Category: ${$('category').value}`, `Service: ${$('service').value}`);
+      const chosen = services.find(s => s.name === $('service').value);
+      if (chosen) lines.push(`Listed price: ${chosen.detail}`, chosen.offer);
+      document.querySelectorAll('#dynamicFields [data-label]').forEach(el => {
+        if (el.value.trim()) lines.push(`${el.dataset.label}: ${el.value.trim()}`);
+      });
+      lines.push(`Budget: ${$('budget').value}`);
+      if ($('deadline').value) {
+        const [y, m, d] = $('deadline').value.split('-');
+        lines.push(`Needed by: ${d}/${m}/${y}`);
+      }
+      lines.push('', `Project details: ${$('details').value.trim()}`);
+
+      const number = document.querySelector('input[name="line"]:checked').value;
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      $('waLink').href = url;
+      $('formStatus').classList.remove('hidden');
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+    }
+
+    function animateCounters() {
+      const values = { services: services.length, categories: categories.length, lines: 2, steps: 3 };
+      document.querySelectorAll('.counter').forEach(el => {
+        const end = values[el.dataset.stat];
+        const start = performance.now();
+        const tick = now => {
+          const progress = Math.min(Math.max((now - start) / 900, 0), 1);
+          el.textContent = Math.round(end * progress);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function setupCinema() {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = '#view-home h1, #view-home h1 ~ *, #view-home h2, #view-home h2 + p, #featureGrid > *, #view-home .md\\:grid-cols-3 > div, #view-services h1, #catalogGrid > *, #sampleGrid > *, #view-contact aside, #bookingForm, #view-about .grid > *, footer > div > *';
+      const observer = new IntersectionObserver(entries => {
+        let order = 0;
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (!entry.isIntersecting) {
+            el.classList.remove('cine-in');
+            el.classList.add('cine-wait');
+          } else if (entry.intersectionRatio >= 0.08 && el.classList.contains('cine-wait')) {
+            el.style.setProperty('--cine-delay', `${Math.min(order++ * 0.12, 0.6)}s`);
+            el.classList.replace('cine-wait', 'cine-in');
+          }
+        });
+      }, { threshold: [0, 0.08] });
+
+      document.addEventListener('animationend', event => {
+        if (event.animationName === 'cineIn') event.target.classList.remove('cine-in');
+      });
+
+      const watch = () => document.querySelectorAll(targets).forEach(el => {
+        if (el.dataset.cine) return;
+        el.dataset.cine = '1';
+        el.classList.add('cine-wait');
+        observer.observe(el);
+      });
+      watch();
+      ['catalogGrid', 'sampleGrid'].forEach(id => new MutationObserver(watch).observe($(id), { childList: true }));
+    }
+
+    function animateExit() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const headerH = document.querySelector('header').offsetHeight;
+      document.querySelectorAll('.view.active [data-cine], .view.active > div:first-child img').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const start = Math.min(headerH + 120, rect.top + window.scrollY);
+        const distance = Math.max(start - headerH + rect.height * 0.6, 1);
+        const p = Math.min(Math.max((start - rect.top) / distance, 0), 1);
+        el.style.translate = p ? `${-160 * p}px 0` : '';
+        el.style.opacity = p ? 1 - p : '';
+        el.style.filter = p ? `blur(${10 * p}px)` : '';
+      });
+    }
+
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      $('scrollBar').style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      document.documentElement.style.setProperty('--parallax', `${Math.min(window.scrollY * 0.12, 60)}px`);
+    }
+
+    function init() {
+      renderFeatures();
+      renderTabs();
+      renderCatalog();
+      renderSamples();
+      populateCategories();
+      populateServices('');
+
+      const today = new Date();
+      today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      $('deadline').min = today.toISOString().split('T')[0];
+      $('year').textContent = new Date().getFullYear();
+
+      $('menuBtn').addEventListener('click', () => {
+        const hidden = $('mobileMenu').classList.toggle('hidden');
+        $('menuBtn').setAttribute('aria-expanded', String(!hidden));
+      });
+
+      document.querySelectorAll('a[href^="#"]:not(#waLink)').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          goTo(link.getAttribute('href').slice(1));
+        });
+      });
+
+      $('featureGrid').addEventListener('click', event => {
+        const card = event.target.closest('[data-category-index]');
+        if (!card) return;
+        setFilter(categories[Number(card.dataset.categoryIndex)].name);
+        goTo('services');
+      });
+
+      $('filterTabs').addEventListener('click', event => {
+        const tab = event.target.closest('[data-filter]');
+        if (tab) setFilter(tab.dataset.filter);
+      });
+
+      $('catalogGrid').addEventListener('click', event => {
+        const button = event.target.closest('[data-enquire]');
+        if (button) enquire(Number(button.dataset.enquire));
+      });
+
+      $('category').addEventListener('change', event => {
+        populateServices(event.target.value);
+        renderDynamicFields(event.target.value);
+      });
+
+      ['name', 'details'].forEach(id => $(id).addEventListener('input', () => $(id).setCustomValidity('')));
+      $('bookingForm').addEventListener('submit', handleSubmit);
+      $('bookingForm').addEventListener('input', () => $('formStatus').classList.add('hidden'));
+
+      window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+      showView(location.hash.slice(1));
+      setupCinema();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
